@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<!-- saved from url=(0070)file:///C:/Users/Bavana/Downloads/Responsive-Pricing-Cards/index1.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Compare our Starter, Pro and Team pricing plans.">
+    <title>Elevate | Pricing Plans</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6fb;
+            color: #172033;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: min(1100px, 92%);
+            margin: auto;
+        }
+
+        header {
+            padding: 25px 0;
+            background: #ffffff;
+            border-bottom: 1px solid #e5e9f2;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #263c83;
+            letter-spacing: 1px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 65px 15px 35px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 44px);
+            color: #172554;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #536078;
+            font-size: 17px;
+        }
+
+        .pricing-section {
+            padding: 15px 0 75px;
+        }
+
+        .pricing-section h2 {
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 25px;
+            color: #172554;
+        }
+
+        .billing-toggle {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 45px;
+        }
+
+        .billing-toggle button {
+            border: 1px solid #cbd3e1;
+            background: #ffffff;
+            color: #26334d;
+            padding: 11px 22px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .billing-toggle button.active {
+            background: #263c83;
+            color: #ffffff;
+            border-color: #263c83;
+        }
+
+        .billing-toggle button:focus-visible,
+        .cta:focus-visible {
+            outline: 3px solid #f0a72d;
+            outline-offset: 4px;
+        }
+
+        .save-label {
+            color: #176b43;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            align-items: stretch;
+        }
+
+        .card {
+            position: relative;
+            background: #ffffff;
+            border: 1px solid #dce2ed;
+            border-radius: 17px;
+            padding: 35px 28px;
+            box-shadow: 0 8px 25px rgba(20, 35, 70, 0.07);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 35px rgba(20, 35, 70, 0.14);
+        }
+
+        .card.popular {
+            border: 2px solid #354fba;
+            transform: scale(1.035);
+            z-index: 1;
+        }
+
+        .card.popular:hover {
+            transform: scale(1.035) translateY(-6px);
+        }
+
+        .ribbon {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #354fba;
+            color: #ffffff;
+            padding: 6px 19px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .plan-name {
+            font-size: 23px;
+            color: #172554;
+            margin-bottom: 8px;
+        }
+
+        .plan-description {
+            color: #596579;
+            font-size: 14px;
+            min-height: 45px;
+        }
+
+        .price {
+            margin: 23px 0 3px;
+            font-size: 39px;
+            font-weight: 800;
+            color: #263c83;
+        }
+
+        .billing-period {
+            color: #596579;
+            font-size: 14px;
+        }
+
+        .billing-note {
+            color: #176b43;
+            font-size: 13px;
+            margin-top: 5px;
+            min-height: 20px;
+        }
+
+        .divider {
+            border: 0;
+            border-top: 1px solid #e5e9f2;
+            margin: 25px 0;
+        }
+
+        .features-title {
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: #26334d;
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 28px;
+        }
+
+        .features li {
+            color: #46536b;
+            font-size: 14px;
+            margin-bottom: 13px;
+        }
+
+        .features li::before {
+            content: "✓";
+            color: #16804c;
+            font-weight: 800;
+            margin-right: 10px;
+        }
+
+        .cta {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 13px;
+            background: #263c83;
+            color: #ffffff;
+            border: 2px solid #263c83;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .cta:hover {
+            background: #ffffff;
+            color: #263c83;
+        }
+
+        .popular .cta {
+            background: #354fba;
+            border-color: #354fba;
+        }
+
+        .popular .cta:hover {
+            background: #ffffff;
+            color: #354fba;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: #596579;
+            font-size: 14px;
+            background: #ffffff;
+            border-top: 1px solid #e5e9f2;
+        }
+
+        @media (max-width: 800px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .card.popular {
+                order: -1;
+                transform: none;
+            }
+
+            .card.popular:hover {
+                transform: translateY(-6px);
+            }
+
+            .hero {
+                padding-top: 45px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .card {
+                padding: 30px 21px;
+            }
+
+            .billing-toggle {
+                gap: 7px;
+            }
+
+            .billing-toggle button {
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+
+            .save-label {
+                font-size: 11px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+
+            .card:hover,
+            .card.popular,
+            .card.popular:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">ELEVATE.</div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Choose the Right Plan for You</h1>
+            <p>Simple, flexible pricing to help you achieve more.</p>
+        </section>
+
+        <section class="pricing-section container" aria-labelledby="pricing-heading">
+            <h2 id="pricing-heading">Our Pricing Plans</h2>
+
+            <div class="billing-toggle" role="group" aria-label="Choose billing cycle">
+                <button type="button" id="monthlyBtn" class="active" aria-pressed="true">
+                    Monthly
+                </button>
+
+                <button type="button" id="yearlyBtn" aria-pressed="false">
+                    Yearly
+                </button>
+
+                <span class="save-label">Save up to 20%</span>
+            </div>
+
+            <div class="pricing-grid">
+
+                <!-- Starter Plan -->
+                <article class="card">
+                    <h3 class="plan-name">Starter</h3>
+                    <p class="plan-description">
+                        Perfect for individuals getting started.
+                    </p>
+
+                    <div class="price" data-monthly="499" data-yearly="4790">₹499</div>
+
+                    <p class="billing-period">per month</p>
+                    <p class="billing-note"></p>
+
+                    <hr class="divider">
+
+                    <p class="features-title">What's included:</p>
+
+                    <ul class="features">
+                        <li>Basic dashboard access</li>
+                        <li>Up to 3 projects</li>
+                        <li>5 GB cloud storage</li>
+                        <li>Email support</li>
+                        <li>Basic reports</li>
+                    </ul>
+
+                    <a href="mailto:hello@example.com?subject=Starter%20Plan" class="cta">Get Started</a>
+                </article>
+
+                <!-- Pro Plan -->
+                <article class="card popular">
+                    <span class="ribbon">MOST POPULAR</span>
+
+                    <h3 class="plan-name">Pro</h3>
+                    <p class="plan-description">
+                        Ideal for professionals who want more.
+                    </p>
+
+                    <div class="price" data-monthly="999" data-yearly="9590">₹999</div>
+
+                    <p class="billing-period">per month</p>
+                    <p class="billing-note"></p>
+
+                    <hr class="divider">
+
+                    <p class="features-title">What's included:</p>
+
+                    <ul class="features">
+                        <li>Everything in Starter</li>
+                        <li>Unlimited projects</li>
+                        <li>50 GB cloud storage</li>
+                        <li>Priority support</li>
+                        <li>Advanced analytics</li>
+                    </ul>
+
+                    <a href="mailto:hello@example.com?subject=Pro%20Plan" class="cta">Choose Pro</a>
+                </article>
+
+                <!-- Team Plan -->
+                <article class="card">
+                    <h3 class="plan-name">Team</h3>
+                    <p class="plan-description">
+                        Built for teams and growing businesses.
+                    </p>
+
+                    <div class="price" data-monthly="1999" data-yearly="19190">₹1,999</div>
+
+                    <p class="billing-period">per month</p>
+                    <p class="billing-note"></p>
+
+                    <hr class="divider">
+
+                    <p class="features-title">What's included:</p>
+
+                    <ul class="features">
+                        <li>Everything in Pro</li>
+                        <li>Team collaboration</li>
+                        <li>200 GB cloud storage</li>
+                        <li>Dedicated support</li>
+                        <li>Custom reports</li>
+                    </ul>
+
+                    <a href="mailto:hello@example.com?subject=Team%20Plan" class="cta">Contact Sales</a>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Elevate. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const monthlyBtn = document.getElementById("monthlyBtn");
+        const yearlyBtn = document.getElementById("yearlyBtn");
+
+        const prices = document.querySelectorAll(".price");
+        const periods = document.querySelectorAll(".billing-period");
+        const notes = document.querySelectorAll(".billing-note");
+
+        function changeBillingCycle(cycle) {
+            const isYearly = cycle === "yearly";
+
+            prices.forEach((price, index) => {
+                const amount = isYearly
+                    ? price.dataset.yearly
+                    : price.dataset.monthly;
+
+                const formattedAmount = Number(amount).toLocaleString("en-IN");
+
+                price.textContent = "₹" + formattedAmount;
+
+                periods[index].textContent = isYearly
+                    ? "per year"
+                    : "per month";
+
+                notes[index].textContent = isYearly
+                    ? "Save approximately 20% with yearly billing"
+                    : "";
+            });
+
+            monthlyBtn.classList.toggle("active", !isYearly);
+            yearlyBtn.classList.toggle("active", isYearly);
+
+            monthlyBtn.setAttribute("aria-pressed", String(!isYearly));
+            yearlyBtn.setAttribute("aria-pressed", String(isYearly));
+        }
+
+        monthlyBtn.addEventListener("click", () => {
+            changeBillingCycle("monthly");
+        });
+
+        yearlyBtn.addEventListener("click", () => {
+            changeBillingCycle("yearly");
+        });
+
+        // Monthly billing is selected by default.
+        changeBillingCycle("monthly");
+    </script>
+
+
+
+</body></html>
